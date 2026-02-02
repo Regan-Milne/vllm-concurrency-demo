@@ -8,3 +8,8 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Local machine-specific files
+LOCAL_OPS.md
+SESSION_LOG.md
+CLAUDE.md
