@@ -6,6 +6,12 @@ Tested on an **RTX 4090** with [microsoft/Phi-3-mini-4k-instruct](https://huggin
 
 > **Note:** vLLM only supports Linux/WSL/macOS. On Windows, use WSL (recommended) or Docker.
 
+## Demo Details
+
+The full single-GPU concurrency demo — architecture, Grafana metrics, observability screenshots, and result interpretation — lives here:
+
+[`concurrency-demo/README.md`](concurrency-demo/README.md)
+
 ## Quick Start
 
 This requires **3 terminals**.
