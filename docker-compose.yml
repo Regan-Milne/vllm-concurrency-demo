@@ -1,0 +1,26 @@
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount HuggingFace cache so models don't need to be re-downloaded
+      # Windows path format for Docker Desktop
+      - /c/Users/USER/.cache/huggingface:/root/.cache/huggingface
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # Change the model here - options include:
+    # - microsoft/Phi-3-mini-4k-instruct (7.2GB - smallest)
+    # - mistralai/Mistral-7B-Instruct-v0.2 (14GB)
+    # - Hcompany/Holo1-7B (16GB)
+    command: >
+      --model microsoft/Phi-3-mini-4k-instruct
+      --revision 0a67737cc96d2554230f90338b163bc6380a2a85
+      --host 0.0.0.0
+      --port 8000
